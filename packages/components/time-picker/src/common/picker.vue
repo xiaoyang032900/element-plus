@@ -1,5 +1,6 @@
 <template>
   <el-tooltip
+    v-if="!flat"
     ref="refPopper"
     :visible="pickerVisible"
     effect="light"
@@ -153,6 +154,26 @@
       />
     </template>
   </el-tooltip>
+  <slot
+    v-else
+    :visible="pickerVisible"
+    :actual-visible="pickerActualVisible"
+    :parsed-value="parsedValue"
+    :format="format"
+    :date-format="dateFormat"
+    :time-format="timeFormat"
+    :unlink-panels="unlinkPanels"
+    :type="type"
+    :default-value="defaultValue"
+    :show-now="showNow"
+    :show-week-number="showWeekNumber"
+    @pick="onPick"
+    @select-range="setSelectionRange"
+    @set-picker-option="onSetPickerOption"
+    @calendar-change="onCalendarChange"
+    @panel-change="onPanelChange"
+    @mousedown.stop
+  />
 </template>
 
 <script lang="ts" setup>
@@ -233,9 +254,8 @@ const nsInput = useNamespace('input')
 const nsRange = useNamespace('range')
 
 const { form, formItem } = useFormItem()
-const elPopperOptions = inject(
-  PICKER_POPPER_OPTIONS_INJECTION_KEY,
-  {} as Options
+const elPopperOptions = inject<Options | undefined>(
+  PICKER_POPPER_OPTIONS_INJECTION_KEY
 )
 const { valueOnClear } = useEmptyValues(props, null)
 
