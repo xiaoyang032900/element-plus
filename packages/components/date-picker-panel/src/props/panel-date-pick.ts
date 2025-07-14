@@ -9,6 +9,7 @@ export const panelDatePickProps = buildProps({
   parsedValue: {
     type: definePropType<Dayjs | Dayjs[]>([Object, Array]),
   },
+  //TODO: remove this if possible
   visible: {
     type: Boolean,
   },

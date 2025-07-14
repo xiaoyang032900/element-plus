@@ -66,6 +66,7 @@ export const panelSharedProps = buildProps({
 
 export const panelRangeSharedProps = buildProps({
   unlinkPanels: Boolean,
+  //TODO: remove this if possible
   visible: Boolean,
   parsedValue: {
     type: definePropType<Dayjs[]>(Array),

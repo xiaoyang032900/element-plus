@@ -132,7 +132,7 @@
       </picker-range-trigger>
     </template>
     <template #content>
-      <slot
+      <el-date-picker-panel
         :visible="pickerVisible"
         :actual-visible="pickerActualVisible"
         :parsed-value="parsedValue"
@@ -140,7 +140,7 @@
         :date-format="dateFormat"
         :time-format="timeFormat"
         :unlink-panels="unlinkPanels"
-        :type="type"
+        :type="wrapperType()"
         :default-value="defaultValue"
         :show-now="showNow"
         :show-week-number="showWeekNumber"
@@ -150,7 +150,11 @@
         @calendar-change="onCalendarChange"
         @panel-change="onPanelChange"
         @mousedown.stop
-      />
+      >
+        <template #default="cell">
+          <slot v-bind="cell" />
+        </template>
+      </el-date-picker-panel>
     </template>
   </el-tooltip>
 </template>
@@ -176,6 +180,7 @@ import {
   useNamespace,
 } from '@element-plus/hooks'
 import { useFormItem, useFormSize } from '@element-plus/components/form'
+import ElDatePickerPanel from '@element-plus/components/date-picker-panel'
 import ElInput from '@element-plus/components/input'
 import ElIcon from '@element-plus/components/icon'
 import ElTooltip from '@element-plus/components/tooltip'
@@ -207,6 +212,7 @@ import type {
   UserInput,
 } from './props'
 import type { TooltipInstance } from '@element-plus/components/tooltip'
+import type { IDatePickerType } from '@element-plus/components/date-picker-panel/src/date-picker.type'
 
 defineOptions({
   name: 'Picker',
@@ -249,6 +255,11 @@ let hasJustTabExitedInput = false
 const pickerDisabled = computed(() => {
   return props.disabled || !!form?.disabled
 })
+
+//TODO: remove this
+function wrapperType() {
+  return props.type as IDatePickerType
+}
 
 const { isFocused, handleFocus, handleBlur } = useFocusController(inputRef, {
   disabled: pickerDisabled,
