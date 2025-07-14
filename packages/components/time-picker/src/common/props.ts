@@ -33,7 +33,6 @@ export type GetDisabledSeconds = (
 ) => number[]
 
 export const timePickerDefaultProps = buildProps({
-  flat: Boolean,
   /**
    * @description same as `id` in native input
    */
