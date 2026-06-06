@@ -91,13 +91,17 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, useSlots } from 'vue'
+import { useSlots } from 'vue'
 import { CircleClose } from '@element-plus/icons-vue'
 import { useAttrs, useCalcInputWidth } from '@element-plus/hooks'
-import { NOOP, ValidateComponentsMap } from '@element-plus/utils'
+import { NOOP } from '@element-plus/utils'
 import ElIcon from '@element-plus/components/icon'
 import ElTag from '@element-plus/components/tag'
-import { useFormItem, useFormItemInputId } from '@element-plus/components/form'
+import {
+  useFormItem,
+  useFormItemInputId,
+  useFormItemValidateState,
+} from '@element-plus/components/form'
 import { inputTagEmits, inputTagProps } from './input-tag'
 import {
   useDragTag,
@@ -119,11 +123,8 @@ const slots = useSlots()
 const { form, formItem } = useFormItem()
 const { inputId } = useFormItemInputId(props, { formItemContext: formItem })
 
-const needStatusIcon = computed(() => form?.statusIcon ?? false)
-const validateState = computed(() => formItem?.validateState || '')
-const validateIcon = computed(() => {
-  return validateState.value && ValidateComponentsMap[validateState.value]
-})
+const { needStatusIcon, validateState, validateIcon } =
+  useFormItemValidateState(form, formItem)
 
 const {
   inputRef,

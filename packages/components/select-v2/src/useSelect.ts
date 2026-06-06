@@ -16,7 +16,6 @@ import {
 } from 'lodash-unified'
 import { useResizeObserver } from '@vueuse/core'
 import {
-  ValidateComponentsMap,
   debugWarn,
   escapeStringRegexp,
   isArray,
@@ -38,8 +37,10 @@ import {
   UPDATE_MODEL_EVENT,
 } from '@element-plus/constants'
 import {
+  formItemValidate,
   useFormItem,
   useFormItemInputId,
+  useFormItemValidateState,
   useFormSize,
 } from '@element-plus/components/form'
 import { useAllowCreate } from './useAllowCreate'
@@ -123,7 +124,7 @@ const useSelect = (props: SelectV2Props, emit: SelectV2EmitFn) => {
       expanded.value = false
       states.menuVisibleOnFocus = false
       if (props.validateEvent) {
-        elFormItem?.validate?.('blur').catch((err) => debugWarn(err))
+        formItemValidate('blur', elFormItem)
       }
     },
   })
@@ -139,7 +140,8 @@ const useSelect = (props: SelectV2Props, emit: SelectV2EmitFn) => {
   // the controller of the expanded popup
   const expanded = ref(false)
 
-  const needStatusIcon = computed(() => elForm?.statusIcon ?? false)
+  const { needStatusIcon, validateState, validateIcon } =
+    useFormItemValidateState(elForm, elFormItem)
 
   const popupHeight = computed(() => {
     const totalHeight = filteredOptions.value.length * props.itemHeight
@@ -168,15 +170,6 @@ const useSelect = (props: SelectV2Props, emit: SelectV2EmitFn) => {
   const iconReverse = computed(
     () => iconComponent.value && nsSelect.is('reverse', expanded.value)
   )
-
-  const validateState = computed(() => elFormItem?.validateState || '')
-  const validateIcon = computed(() => {
-    // When we use indexed access to get the type of an undeclared property,
-    // the unsafe type `any` will be inferred, which TypeScript throws an error to emphasize it.
-    // To avoid TypeScript complaining about it, we use truthiness narrowing to narrow the type of validateState.
-    if (!validateState.value) return
-    return ValidateComponentsMap[validateState.value]
-  })
 
   const debounce = computed(() => (props.remote ? 300 : 0))
 
@@ -884,7 +877,7 @@ const useSelect = (props: SelectV2Props, emit: SelectV2EmitFn) => {
         initStates(true)
       }
       if (!isEqual(val, oldVal) && props.validateEvent) {
-        elFormItem?.validate?.('change').catch((err) => debugWarn(err))
+        formItemValidate('change', elFormItem)
       }
     },
     {

@@ -206,20 +206,18 @@
 import { computed, nextTick, onMounted, ref, useAttrs, watch } from 'vue'
 import { cloneDeep, debounce } from 'lodash-unified'
 import { useCssVar, useResizeObserver } from '@vueuse/core'
-import {
-  debugWarn,
-  focusNode,
-  getSibling,
-  isClient,
-  isPromise,
-} from '@element-plus/utils'
+import { focusNode, getSibling, isClient, isPromise } from '@element-plus/utils'
 import ElCascaderPanel from '@element-plus/components/cascader-panel'
 import ElInput from '@element-plus/components/input'
 import ElTooltip from '@element-plus/components/tooltip'
 import ElScrollbar from '@element-plus/components/scrollbar'
 import ElTag from '@element-plus/components/tag'
 import ElIcon from '@element-plus/components/icon'
-import { useFormItem, useFormSize } from '@element-plus/components/form'
+import {
+  formItemValidate,
+  useFormItem,
+  useFormSize,
+} from '@element-plus/components/form'
 import { ClickOutside as vClickoutside } from '@element-plus/directives'
 import {
   useComposition,
@@ -363,7 +361,7 @@ const checkedValue = computed<CascaderValue>({
     emit(UPDATE_MODEL_EVENT, value)
     emit(CHANGE_EVENT, value)
     if (props.validateEvent) {
-      formItem?.validate('change').catch((err) => debugWarn(err))
+      formItemValidate('change', formItem)
     }
   },
 })

@@ -82,6 +82,7 @@ import {
 } from '@element-plus/utils'
 import ElIcon from '@element-plus/components/icon'
 import {
+  formItemValidate,
   useFormDisabled,
   useFormItem,
   useFormItemInputId,
@@ -165,7 +166,7 @@ watch(checked, (val) => {
   input.value!.checked = val
 
   if (props.validateEvent) {
-    formItem?.validate?.('change').catch((err) => debugWarn(err))
+    formItemValidate('change', formItem)
   }
 })
 

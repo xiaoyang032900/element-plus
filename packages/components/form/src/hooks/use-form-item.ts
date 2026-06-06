@@ -8,10 +8,11 @@ import {
   watch,
 } from 'vue'
 import { useId } from '@element-plus/hooks/use-id'
+import { ValidateComponentsMap, debugWarn } from '@element-plus/utils'
 import { formContextKey, formItemContextKey } from '../constants'
 
 import type { ComputedRef, Ref, WatchStopHandle } from 'vue'
-import type { FormItemContext } from '../types'
+import type { FormContext, FormItemContext } from '../types'
 
 export const useFormItem = () => {
   const form = inject(formContextKey, undefined)
@@ -20,6 +21,29 @@ export const useFormItem = () => {
     form,
     formItem,
   }
+}
+
+export const useFormItemValidateState = (
+  form?: FormContext,
+  formItem?: FormItemContext
+) => {
+  const needStatusIcon = computed(() => form?.statusIcon ?? false)
+  const validateState = computed(() => formItem?.validateState || '')
+  const validateIcon = computed(
+    () => validateState.value && ValidateComponentsMap[validateState.value]
+  )
+  return {
+    needStatusIcon,
+    validateState,
+    validateIcon,
+  }
+}
+
+export const formItemValidate = (
+  trigger: string,
+  formItem?: FormItemContext
+) => {
+  formItem?.validate?.(trigger).catch((err: Error) => debugWarn(err))
 }
 
 export type IUseFormItemInputCommonProps = {

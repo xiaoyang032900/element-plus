@@ -5,9 +5,13 @@ import {
   INPUT_EVENT,
   UPDATE_MODEL_EVENT,
 } from '@element-plus/constants'
-import { debugWarn, ensureArray, isUndefined } from '@element-plus/utils'
+import { ensureArray, isUndefined } from '@element-plus/utils'
 import { useComposition, useFocusController } from '@element-plus/hooks'
-import { useFormDisabled, useFormSize } from '@element-plus/components/form'
+import {
+  formItemValidate,
+  useFormDisabled,
+  useFormSize,
+} from '@element-plus/components/form'
 
 import type { EmitFn } from '@element-plus/utils'
 import type { FormItemContext } from '@element-plus/components/form'
@@ -159,7 +163,7 @@ export function useInputTag({ props, emit, formItem }: UseInputTagOptions) {
       }
 
       if (props.validateEvent) {
-        formItem?.validate?.('blur').catch((err) => debugWarn(err))
+        formItemValidate('blur', formItem)
       }
     },
   })
@@ -175,7 +179,7 @@ export function useInputTag({ props, emit, formItem }: UseInputTagOptions) {
     () => props.modelValue,
     () => {
       if (props.validateEvent) {
-        formItem?.validate?.(CHANGE_EVENT).catch((err) => debugWarn(err))
+        formItemValidate(CHANGE_EVENT, formItem)
       }
     }
   )
