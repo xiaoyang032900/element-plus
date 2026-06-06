@@ -1,5 +1,6 @@
 import { isString } from '../types'
 import { isClient } from '../browser'
+import { debugWarn } from '../error'
 
 type GetElement = <T extends string | HTMLElement | Window | null | undefined>(
   target: T
@@ -12,7 +13,8 @@ export const getElement = ((
   if (isString(target)) {
     try {
       return document.querySelector<HTMLElement>(target)
-    } catch {
+    } catch (e) {
+      debugWarn('utils/dom/element', `invalid selector "${target}": ${e}`)
       return null
     }
   }

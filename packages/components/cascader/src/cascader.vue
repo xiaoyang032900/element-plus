@@ -667,8 +667,8 @@ const handleFilter = debounce(() => {
   const passed = props.beforeFilter(value)
 
   if (isPromise(passed)) {
-    passed.then(calculateSuggestions).catch(() => {
-      /* prevent log error */
+    passed.then(calculateSuggestions).catch((e) => {
+      debugWarn('ElCascader', `beforeFilter rejected: ${e}`)
     })
   } else if (passed !== false) {
     calculateSuggestions()

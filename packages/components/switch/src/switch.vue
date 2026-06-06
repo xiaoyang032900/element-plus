@@ -209,7 +209,7 @@ const switchValue = () => {
         }
       })
       .catch((e) => {
-        debugWarn(COMPONENT_NAME, `some error occurred: ${e}`)
+        debugWarn(COMPONENT_NAME, `beforeChange rejected: ${e}`)
       })
   } else if (shouldChange) {
     handleChange()
