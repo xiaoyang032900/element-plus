@@ -169,18 +169,14 @@ import {
   View as IconView,
 } from '@element-plus/icons-vue'
 import {
+  formItemValidate,
   useFormDisabled,
   useFormItem,
   useFormItemInputId,
+  useFormItemValidateState,
   useFormSize,
 } from '@element-plus/components/form'
-import {
-  NOOP,
-  ValidateComponentsMap,
-  debugWarn,
-  isClient,
-  isObject,
-} from '@element-plus/utils'
+import { NOOP, debugWarn, isClient, isObject } from '@element-plus/utils'
 import {
   useAttrs,
   useComposition,
@@ -260,17 +256,14 @@ const { wrapperRef, isFocused, handleFocus, handleBlur } = useFocusController(
     disabled: inputDisabled,
     afterBlur() {
       if (props.validateEvent) {
-        elFormItem?.validate?.('blur').catch((err) => debugWarn(err))
+        formItemValidate('blur', elFormItem)
       }
     },
   }
 )
 
-const needStatusIcon = computed(() => elForm?.statusIcon ?? false)
-const validateState = computed(() => elFormItem?.validateState || '')
-const validateIcon = computed(
-  () => validateState.value && ValidateComponentsMap[validateState.value]
-)
+const { needStatusIcon, validateState, validateIcon } =
+  useFormItemValidateState(elForm, elFormItem)
 const passwordIcon = computed(() =>
   passwordVisible.value ? IconView : IconHide
 )
@@ -475,7 +468,7 @@ watch(
   () => {
     nextTick(() => resizeTextarea())
     if (props.validateEvent) {
-      elFormItem?.validate?.('change').catch((err) => debugWarn(err))
+      formItemValidate('change', elFormItem)
     }
   }
 )

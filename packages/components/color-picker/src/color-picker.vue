@@ -124,6 +124,7 @@ import { ClickOutside as vClickOutside } from '@element-plus/directives'
 import { ElTooltip } from '@element-plus/components/tooltip'
 import { ElInput } from '@element-plus/components/input'
 import {
+  formItemValidate,
   useFormDisabled,
   useFormItem,
   useFormItemInputId,
@@ -140,7 +141,6 @@ import {
   EVENT_CODE,
   UPDATE_MODEL_EVENT,
 } from '@element-plus/constants'
-import { debugWarn } from '@element-plus/utils'
 import { ArrowDown, Close } from '@element-plus/icons-vue'
 import AlphaSlider from './components/alpha-slider.vue'
 import HueSlider from './components/hue-slider.vue'
@@ -291,7 +291,7 @@ function confirmValue() {
   emit(UPDATE_MODEL_EVENT, value)
   emit(CHANGE_EVENT, value)
   if (props.validateEvent) {
-    formItem?.validate('change').catch((err) => debugWarn(err))
+    formItemValidate('change', formItem)
   }
   debounceSetShowPicker(false)
   // check if modelValue change, if not change, then reset color.
@@ -312,7 +312,7 @@ function clear() {
   emit(UPDATE_MODEL_EVENT, valueOnClear.value)
   emit(CHANGE_EVENT, valueOnClear.value)
   if (props.modelValue !== valueOnClear.value && props.validateEvent) {
-    formItem?.validate('change').catch((err) => debugWarn(err))
+    formItemValidate('change', formItem)
   }
   resetColor()
 }

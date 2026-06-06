@@ -1,5 +1,4 @@
 import {
-  Component,
   computed,
   nextTick,
   onMounted,
@@ -16,8 +15,6 @@ import {
 } from 'lodash-unified'
 import { useResizeObserver } from '@vueuse/core'
 import {
-  ValidateComponentsMap,
-  debugWarn,
   ensureArray,
   isArray,
   isClient,
@@ -43,8 +40,10 @@ import {
   useNamespace,
 } from '@element-plus/hooks'
 import {
+  formItemValidate,
   useFormItem,
   useFormItemInputId,
+  useFormItemValidateState,
   useFormSize,
 } from '@element-plus/components/form'
 
@@ -131,7 +130,7 @@ export const useSelect = (props: SelectProps, emit: SelectEmits) => {
       expanded.value = false
       states.menuVisibleOnFocus = false
       if (props.validateEvent) {
-        formItem?.validate?.('blur').catch((err) => debugWarn(err))
+        formItemValidate('blur', formItem)
       }
     },
   })
@@ -142,7 +141,8 @@ export const useSelect = (props: SelectProps, emit: SelectEmits) => {
       : !isEmptyValue(props.modelValue)
   })
 
-  const needStatusIcon = computed(() => form?.statusIcon ?? false)
+  const { needStatusIcon, validateState, validateIcon } =
+    useFormItemValidateState(form, formItem)
 
   const showClose = computed(() => {
     return (
@@ -159,13 +159,6 @@ export const useSelect = (props: SelectProps, emit: SelectEmits) => {
   )
   const iconReverse = computed(() =>
     nsSelect.is('reverse', !!(iconComponent.value && expanded.value))
-  )
-
-  const validateState = computed(() => formItem?.validateState || '')
-  const validateIcon = computed(
-    () =>
-      validateState.value &&
-      (ValidateComponentsMap[validateState.value] as Component)
   )
 
   const debounce = computed(() => (props.remote ? 300 : 0))
@@ -287,7 +280,7 @@ export const useSelect = (props: SelectProps, emit: SelectEmits) => {
       }
       setSelected()
       if (!isEqual(val, oldVal) && props.validateEvent) {
-        formItem?.validate('change').catch((err) => debugWarn(err))
+        formItemValidate('change', formItem)
       }
     },
     {

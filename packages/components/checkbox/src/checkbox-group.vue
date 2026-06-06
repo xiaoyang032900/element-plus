@@ -17,9 +17,12 @@
 import { computed, nextTick, provide, toRefs, watch } from 'vue'
 import { isEqual, pick } from 'lodash-unified'
 import { CHANGE_EVENT, UPDATE_MODEL_EVENT } from '@element-plus/constants'
-import { debugWarn } from '@element-plus/utils'
 import { useNamespace } from '@element-plus/hooks'
-import { useFormItem, useFormItemInputId } from '@element-plus/components/form'
+import {
+  formItemValidate,
+  useFormItem,
+  useFormItemInputId,
+} from '@element-plus/components/form'
 import { checkboxGroupEmits, checkboxGroupProps } from './checkbox-group'
 import { checkboxGroupContextKey } from './constants'
 
@@ -71,7 +74,7 @@ watch(
   () => props.modelValue,
   (newVal, oldValue) => {
     if (props.validateEvent && !isEqual(newVal, oldValue)) {
-      formItem?.validate('change').catch((err) => debugWarn(err))
+      formItemValidate('change', formItem)
     }
   }
 )

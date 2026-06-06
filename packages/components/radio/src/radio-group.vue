@@ -22,10 +22,13 @@ import {
   toRefs,
   watch,
 } from 'vue'
-import { useFormItem, useFormItemInputId } from '@element-plus/components/form'
+import {
+  formItemValidate,
+  useFormItem,
+  useFormItemInputId,
+} from '@element-plus/components/form'
 import { CHANGE_EVENT, UPDATE_MODEL_EVENT } from '@element-plus/constants'
 import { useId, useNamespace } from '@element-plus/hooks'
-import { debugWarn } from '@element-plus/utils'
 import { radioGroupEmits, radioGroupProps } from './radio-group'
 import { radioGroupKey } from './constants'
 
@@ -77,7 +80,7 @@ watch(
   () => props.modelValue,
   () => {
     if (props.validateEvent) {
-      formItem?.validate('change').catch((err) => debugWarn(err))
+      formItemValidate('change', formItem)
     }
   }
 )

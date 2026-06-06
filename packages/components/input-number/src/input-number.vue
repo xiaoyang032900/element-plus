@@ -78,6 +78,7 @@ import { isNil } from 'lodash-unified'
 import { ElInput } from '@element-plus/components/input'
 import { ElIcon } from '@element-plus/components/icon'
 import {
+  formItemValidate,
   useFormDisabled,
   useFormItem,
   useFormSize,
@@ -275,7 +276,7 @@ const setCurrentValue = (
     emit(CHANGE_EVENT, newVal!, oldVal!)
   }
   if (props.validateEvent) {
-    formItem?.validate?.('change').catch((err) => debugWarn(err))
+    formItemValidate('change', formItem)
   }
   data.currentValue = newVal
 }
@@ -316,7 +317,7 @@ const handleBlur = (event: MouseEvent | FocusEvent) => {
   }
   emit('blur', event)
   if (props.validateEvent) {
-    formItem?.validate?.('blur').catch((err) => debugWarn(err))
+    formItemValidate('blur', formItem)
   }
 }
 
