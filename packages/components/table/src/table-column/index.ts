@@ -10,7 +10,7 @@ import {
   ref,
 } from 'vue'
 import ElCheckbox from '@element-plus/components/checkbox'
-import { isArray, isString, isUndefined } from '@element-plus/utils'
+import { debugWarn, isArray, isString, isUndefined } from '@element-plus/utils'
 import { cellStarts } from '../config'
 import { compose, mergeOptions } from '../util'
 import useWatcher from './watcher-helper'
@@ -213,7 +213,8 @@ export default defineComponent({
       }
       const vnode = h('div', children)
       return vnode
-    } catch {
+    } catch (e) {
+      debugWarn('ElTableColumn', `render error: ${e}`)
       return h('div', [])
     }
   },

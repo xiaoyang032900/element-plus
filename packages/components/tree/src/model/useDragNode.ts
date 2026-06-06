@@ -1,5 +1,10 @@
 import { provide, ref } from 'vue'
-import { addClass, isFunction, removeClass } from '@element-plus/utils'
+import {
+  addClass,
+  debugWarn,
+  isFunction,
+  removeClass,
+} from '@element-plus/utils'
 import { useNamespace } from '@element-plus/hooks'
 
 import type { InjectionKey, Ref, SetupContext } from 'vue'
@@ -76,7 +81,9 @@ export function useDragNodeHandler({
       // setData is required for draggable to work in FireFox
       // the content has to be '' so dragging a node out of the tree won't open a new tab in FireFox
       event.dataTransfer.setData('text/plain', '')
-    } catch {}
+    } catch (e) {
+      debugWarn('ElTree', `failed to set drag data: ${e}`)
+    }
     dragState.value.draggingNode = treeNode
     ctx.emit('node-drag-start', treeNode.node, event)
   }

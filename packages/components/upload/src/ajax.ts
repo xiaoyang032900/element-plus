@@ -1,5 +1,5 @@
 import { isNil } from 'lodash-unified'
-import { isArray, throwError } from '@element-plus/utils'
+import { debugWarn, isArray, throwError } from '@element-plus/utils'
 
 import type {
   UploadProgressEvent,
@@ -48,7 +48,11 @@ function getBody(xhr: XMLHttpRequest): XMLHttpRequestResponseType {
 
   try {
     return JSON.parse(text)
-  } catch {
+  } catch (e) {
+    debugWarn(
+      'ElUpload',
+      `failed to parse response JSON, returning raw text: ${e}`
+    )
     return text
   }
 }

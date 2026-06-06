@@ -35,7 +35,12 @@
 <script lang="ts" setup>
 import { shallowRef } from 'vue'
 import { cloneDeep, isEqual } from 'lodash-unified'
-import { entriesOf, isFunction, isPlainObject } from '@element-plus/utils'
+import {
+  debugWarn,
+  entriesOf,
+  isFunction,
+  isPlainObject,
+} from '@element-plus/utils'
 import { useNamespace } from '@element-plus/hooks'
 import { useFormDisabled } from '@element-plus/components/form'
 import UploadDragger from './upload-dragger.vue'
@@ -105,7 +110,8 @@ const upload = async (rawFile: UploadRawFile): Promise<void> => {
     if (isPlainObject(props.data) && isEqual(originData, beforeData)) {
       beforeData = cloneDeep(props.data)
     }
-  } catch {
+  } catch (e) {
+    debugWarn('ElUploadContent', `beforeUpload rejected: ${e}`)
     hookResult = false
   }
 
@@ -163,7 +169,8 @@ const doUpload = async (
 
   try {
     beforeData = await resolveData(beforeData ?? data, rawFile)
-  } catch {
+  } catch (e) {
+    debugWarn('ElUploadContent', `resolving upload data failed: ${e}`)
     props.onRemove(rawFile)
     return
   }

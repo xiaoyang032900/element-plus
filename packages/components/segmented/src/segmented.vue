@@ -140,9 +140,10 @@ const updateSelect = () => {
     state.translateX = selectedItem.offsetLeft
   }
   try {
-    // This will failed in test
     state.focusVisible = selectedItemInput.matches(':focus-visible')
-  } catch {}
+  } catch (e) {
+    debugWarn('ElSegmented', `failed to check :focus-visible: ${e}`)
+  }
 }
 
 const segmentedCls = computed(() => [

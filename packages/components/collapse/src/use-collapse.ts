@@ -74,7 +74,7 @@ export const useCollapse = (
           }
         })
         .catch((e) => {
-          debugWarn(SCOPE, `some error occurred: ${e}`)
+          debugWarn(SCOPE, `beforeCollapse rejected: ${e}`)
         })
     } else if (shouldChange) {
       handleChange(name)
